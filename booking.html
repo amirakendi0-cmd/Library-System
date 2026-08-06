@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Book Room</title>
+</head>
+
+<body>
+    <header>
+        <h1>Book a Study Room</h1>
+        <nav><a href="index.html">Home</a> | <a href="booking.html">Book</a> | <a href="about.html">About</a> | <a href="contact.html">Contact</a></nav>
+    </header>
+    <main>
+        <form>
+            <fieldset>
+                <legend>Booking Details</legend><label for="name">Student Name</label><input id="name" name="name" type="text" required><br><label for="id">Student ID</label><input id="id" name="id" type="text" required><br><label for="email">Email</label>
+                <input
+                    id="email" name="email" type="email" required><br><label for="room">Room</label><select id="room" name="room"><option>A101</option><option>B202</option></select><br><label for="date">Date</label><input id="date" name="date" type="date" required><br><label for="time">Time Slot</label>
+                    <select
+                        id="time">
+                        <option>08:00-10:00</option>
+                        <option>10:00-12:00</option>
+                        </select><br><label for="group">Group Size</label><input id="group" type="number" min="1" max="10"><br><label for="purpose">Purpose</label><textarea id="purpose"></textarea><br><input id="agree" type="checkbox" required><label for="agree">I agree to the library rules</label>
+                        <div
+                            aria-live="polite"></div><button type="submit">Submit Request</button></fieldset>
+        </form>
+    </main>
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a study room in the university library.">
+    <title>Book a Study Room</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>Library Study Room Booking</h1>
+
+        <nav aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="booking.html" aria-current="page">Book a Room</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section>
+
+            <h2>Study Room Reservation Form</h2>
+
+            <p>
+                Complete the form below to request a study room reservation. All required fields are marked with *.
+            </p>
+
+            <form id="bookingForm" action="process.php" method="post" novalidate>
+
+                <fieldset>
+
+                    <legend>Student Information</legend>
+
+                    <label for="studentName">Full Name *</label>
+                    <input type="text" id="studentName" name="studentName" required autocomplete="name">
+
+                    <label for="studentID">Student ID *</label>
+                    <input type="text" id="studentID" name="studentID" required>
+
+                    <label for="email">University Email *</label>
+                    <input type="email" id="email" name="email" required autocomplete="email">
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Booking Details</legend>
+
+                    <label for="room">Study Room *</label>
+
+                    <select id="room" name="room" required>
+
+                    <option value="">-- Select a Room --</option>
+
+                    <option>Room A101</option>
+
+                    <option>Room A102</option>
+
+                    <option>Room B201</option>
+
+                    <option>Room B202</option>
+
+                    <option>Discussion Room</option>
+
+                </select>
+
+                    <label for="bookingDate">Booking Date *</label>
+
+                    <input type="date" id="bookingDate" name="bookingDate" required>
+
+                    <label for="timeSlot">Preferred Time *</label>
+
+                    <select id="timeSlot" name="timeSlot" required>
+
+                    <option value="">Choose a Time</option>
+
+                    <option>08:00 - 10:00</option>
+
+                    <option>10:00 - 12:00</option>
+
+                    <option>12:00 - 14:00</option>
+
+                    <option>14:00 - 16:00</option>
+
+                    <option>16:00 - 18:00</option>
+
+                </select>
+
+                    <label for="groupSize">Group Size *</label>
+
+                    <input type="number" id="groupSize" name="groupSize" min="1" max="10" required>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Purpose of Booking</legend>
+
+                    <label for="purpose">
+
+                    Reason for Reservation
+
+                </label>
+
+                    <textarea id="purpose" name="purpose" rows="5" maxlength="300" placeholder="Describe your study session..."></textarea>
+
+                    <p id="characterCount" aria-live="polite">
+                        Maximum 300 characters.
+                    </p>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Equipment Required</legend>
+
+                    <input type="checkbox" id="projector" name="equipment" value="Projector">
+
+                    <label for="projector">Projector</label>
+
+                    <br>
+
+                    <input type="checkbox" id="whiteboard" name="equipment" value="Whiteboard">
+
+                    <label for="whiteboard">Whiteboard</label>
+
+                    <br>
+
+                    <input type="checkbox" id="powerSockets" name="equipment" value="Power Sockets">
+
+                    <label for="powerSockets">
+                    Extra Power Sockets
+                </label>
+
+                </fieldset>
+
+                <fieldset>
+
+                    <legend>Library Rules</legend>
+
+                    <input type="checkbox" id="terms" name="terms" required>
+
+                    <label for="terms">
+
+                    I agree to follow all library regulations. *
+
+                </label>
+
+                </fieldset>
+
+                <div id="statusMessage" aria-live="polite">
+
+                </div>
+
+                <button type="submit">
+
+                Submit Booking Request
+
+            </button>
+
+                <button type="reset">
+
+                Clear Form
+
+            </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+
+            &copy; 2026 Library Study Room Booking System
+
+        </p>
+
+    </footer>
+</body>
+
+</html>
