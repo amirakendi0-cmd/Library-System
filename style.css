@@ -1,0 +1,208 @@
+Library Study Room Booking System
+   Stylesheet by Elvis - CSS & Responsive Design Lead
+   ============================================ */
+
+/* ---- Reset & base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #1c2b3a;
+  --navy-light: #2e4257;
+  --paper: #f6f2e9;
+  --paper-dark: #ece5d5;
+  --amber: #c98a3e;
+  --amber-dark: #a86f2b;
+  --text: #23262b;
+  --text-muted: #5a5f66;
+  --border: #d8d0bd;
+  --radius: 6px;
+  --max-width: 960px;
+  --font-heading: 'Georgia', 'Iowan Old Style', serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+
+a {
+  color: var(--amber-dark);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Visible focus state everywhere, for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+/* ---- Header ---- */
+header {
+  background-color: var(--navy);
+  color: var(--paper);
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+header h1 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+header > p {
+  max-width: var(--max-width);
+  margin: 0.4rem auto 0;
+  color: #cfd6dd;
+  font-size: 0.95rem;
+}
+
+header nav {
+  max-width: var(--max-width);
+  margin: 1rem auto 0;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+header nav a {
+  display: inline-block;
+  color: var(--paper);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  background-color: var(--navy-light);
+  text-decoration: none;
+}
+
+header nav a[aria-current="page"] {
+  background-color: var(--amber);
+  color: var(--navy);
+}
+
+/* ---- Main layout ---- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+main > section {
+  margin-bottom: 2.5rem;
+}
+
+main h2 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--amber);
+  padding-bottom: 0.4rem;
+  display: inline-block;
+}
+
+main p {
+  color: var(--text-muted);
+  max-width: 65ch;
+}
+
+/* Hero section (index page) */
+main > section:first-of-type img {
+  margin: 1rem 0;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+main > section:first-of-type a {
+  display: inline-block;
+  margin-top: 1rem;
+  background-color: var(--amber);
+  color: var(--navy);
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+}
+
+main > section:first-of-type a:hover,
+main > section:first-of-type a:focus-visible {
+  background-color: var(--amber-dark);
+  color: white;
+  text-decoration: none;
+}
+
+/* Feature articles: Flexbox grid */
+main section article {
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+main section:has(article) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+main section:has(article) h2 {
+  flex-basis: 100%;
+}
+
+main section article {
+  flex: 1 1 220px;
+}
+
+main section article h3 {
+  color: var(--navy);
+  font-family: var(--font-heading);
+  margin-bottom: 0.4rem;
+}
+
+/* Ordered steps list */
+main ol,
+main ul {
+  padding-left: 1.4rem;
+  color: var(--text-muted);
+}
